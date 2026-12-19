@@ -1,42 +1,44 @@
 
+import { useEffect, useState } from "react";
+
 function Events() {
-  const events = [
-    {
-      id: 1,
-      title: "Tech Innovation Summit 2027",
-      date: "15 January 2027",
-      location: "Bangalore, India",
-      seats: 50,
-      status: "Available",
-      category: "TECHNOLOGY",
-    },
-    {
-      id: 2,
-      title: "Creative Design Conference",
-      date: "22 January 2027",
-      location: "Bangalore, India",
-      seats: 0,
-      status: "Waitlist",
-      category: "DESIGN",
-    },
-    {
-      id: 3,
-      title: "Startup Founders Meetup",
-      date: "5 February 2027",
-      location: "Bangalore, India",
-      seats: 0,
-      status: "Full",
-      category: "BUSINESS",
-    },
-  ];
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/events")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Unable to fetch events.");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setEvents(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError("Unable to load events. Please try again later.");
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <div className="page">
       <div className="hero">
         <span className="hero-tag">YOUR NEXT EXPERIENCE STARTS HERE</span>
-        <h1>Discover Events.<br />Create Memories.</h1>
-        <p>Find exciting events, connect with people and reserve your spot.</p>
-        <a href="/register" className="hero-button">Book Your Tickets →</a>
+        <h1>
+          Discover Events.
+          <br />
+          Create Memories.
+        </h1>
+        <p>
+          Find exciting events, connect with people and reserve your spot.
+        </p>
+        <a href="/register" className="hero-button">
+          Book Your Tickets →
+        </a>
       </div>
 
       <div className="section-heading">
@@ -46,31 +48,56 @@ function Events() {
         </div>
       </div>
 
-      <div className="event-grid">
-        {events.map((event) => (
-          <div className="event-card" key={event.id}>
-            <div className="event-image">
-              <span>{event.category}</span>
-              <div className="event-symbol">✦</div>
-            </div>
+      {loading && <p>Loading events...</p>}
 
-            <div className="event-content">
-              <span className={`status ${event.status.toLowerCase()}`}>
-                {event.status}
-              </span>
+      {error && <p>{error}</p>}
 
-              <h3>{event.title}</h3>
+      {!loading && !error && events.length === 0 && (
+        <p>No events available right now.</p>
+      )}
 
-              <p>📅 {event.date}</p>
-              <p>📍 {event.location}</p>
-              <p>🎟️ {event.seats} seats available</p>
+      {!loading && !error && (
+        <div className="event-grid">
+          {events.map((event) => {
+            const seats = Number(event.available_seats) || 0;
+            const status = seats > 0 ? "Available" : "Waitlist";
 
-              <a href="/register" className="event-button">
-{event.status === "Available" ? "Register Now" : "Join Waitlist"}              </a>
-            </div>
-          </div>
-        ))}
-      </div>
+            const eventDate = new Date(event.event_date);
+            const formattedDate = isNaN(eventDate.getTime())
+              ? event.event_date
+              : eventDate.toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                });
+
+            return (
+              <div className="event-card" key={event.id}>
+                <div className="event-image">
+                  <span>EVENT</span>
+                  <div className="event-symbol">✦</div>
+                </div>
+
+                <div className="event-content">
+                  <span className={`status ${status.toLowerCase()}`}>
+                    {status}
+                  </span>
+
+                  <h3>{event.title}</h3>
+
+                  <p>📅 {formattedDate}</p>
+                  <p>📍 {event.location}</p>
+                  <p>🎟️ {seats} seats available</p>
+
+                  <a href="/register" className="event-button">
+                    {status === "Available" ? "Register Now" : "Join Waitlist"}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
