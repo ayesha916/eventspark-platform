@@ -1,36 +1,70 @@
 # EventSpark – Event Ticketing Platform
 
-EventSpark is a full-stack event ticketing mini-platform where organisers can create events and attendees can register for available seats or join a waitlist.
+## 1. Project Overview
 
-## Features
+EventSpark is a full-stack event ticketing platform developed as part of the Cynaris Solutions internship project.
 
-- View all available events.
-- Create new events with seat limits.
-- Register attendees for events.
-- Maximum 2 tickets per person per event.
-- Automatic waitlisting when an event is full.
-- Server-side seat management using MySQL transactions.
+The application allows organisers to create and manage events while attendees can browse events, register for tickets, and join a waitlist when an event reaches its seating capacity.
+
+The platform uses React for the frontend, Node.js and Express.js for backend services, and MySQL for data storage.
+
+## 2. Key Features
+
+### Attendee Features
+- Browse available events.
+- View event details, dates, locations, and available seats.
+- Register for events.
+- Book a maximum of 2 tickets per person per event.
+- Receive booking confirmation and ticket codes.
+- Automatically join the waitlist when an event is full.
+
+### Organiser Features
+- Create new events.
+- Set event details and seat limits.
+- View event registrations through the Admin Dashboard.
+- Monitor confirmed, cancelled, and waitlisted bookings.
+
+### Booking Management
+- Manage seat availability using MySQL transactions.
+- Prevent overbooking during concurrent registrations.
 - Cancel bookings and restore available seats.
 - Automatically promote waitlisted attendees when seats become available.
-- Admin API to view event registrants.
 
-## Technologies Used
+### User Interface
+- Responsive event listing page.
+- Dynamic registration form.
+- Admin Dashboard.
+- Loading and error handling.
+- Mobile-friendly layouts.
 
-**Frontend:** React, Vite, CSS
+## 3. Technologies Used
 
-**Backend:** Node.js, Express.js
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Testing | Jest, Supertest |
+| API Testing | Thunder Client |
+| Version Control | Git and GitHub |
+| Development Environment | Visual Studio Code |
 
-**Database:** MySQL
-
-**Testing:** Jest, Supertest
-
-**Other Tools:** Git, GitHub, Thunder Client
-
-## Project Structure
+## 4. Project Structure
 
 ```text
 event-ticketing-platform/
+│
 ├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   │   ├── Events.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── AdminDashboard.jsx
+│   │   ├── App.jsx
+│   │   └── App.css
+│   └── package.json
+│
 ├── server/
 │   ├── tests/
 │   │   └── api.test.js
@@ -38,31 +72,38 @@ event-ticketing-platform/
 │   ├── index.js
 │   ├── package.json
 │   └── .env
+│
 └── README.md
 ```
 
-## Installation and Setup
+## 5. Installation and Setup
 
-### 1. Clone the repository
+### Prerequisites
+
+Install the following:
+- Node.js and npm
+- MySQL Server
+- Visual Studio Code
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/ayesha916/eventspark-platform.git
 cd event-ticketing-platform
 ```
 
-### 2. Setup Frontend
+### Step 2: Configure the Database
 
-```bash
-cd client
-npm install
-npm run dev
+Create a MySQL database named:
+
+```sql
+CREATE DATABASE eventspark;
 ```
 
-Frontend runs at `http://localhost:5173`.
+Configure the required database tables according to the project database schema.
 
-### 3. Setup Backend
-
-Open another terminal:
+### Step 3: Setup the Backend
 
 ```bash
 cd server
@@ -80,7 +121,7 @@ DB_PORT=3306
 PORT=5000
 ```
 
-Replace `your_mysql_password` with your own MySQL password.
+Replace the password with your local MySQL password.
 
 Start the backend:
 
@@ -88,35 +129,141 @@ Start the backend:
 node index.js
 ```
 
-Backend runs at `http://localhost:5000`.
+Backend URL: `http://localhost:5000`
 
-### 4. Run Tests
+### Step 4: Setup the Frontend
 
-Inside the server folder:
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Frontend URL: `http://localhost:5173`
+
+## 6. API Documentation
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check API status |
+| GET | `/api/events` | Retrieve all events |
+| POST | `/api/events` | Create a new event |
+| POST | `/api/bookings` | Register an attendee |
+| POST | `/api/bookings/:id/cancel` | Cancel a booking |
+| GET | `/api/events/:id/bookings` | Retrieve event registrants |
+
+### Booking Request Example
+
+```json
+{
+  "event_id": 1,
+  "attendee_name": "Ayesha",
+  "attendee_email": "ayesha@example.com",
+  "ticket_count": 1
+}
+```
+
+The booking API processes the registration and returns the booking status and ticket information.
+
+Possible booking statuses include:
+- Confirmed
+- Waitlisted
+
+
+## 7. Testing
+
+EventSpark includes automated frontend and backend testing.
+
+### Frontend Testing
+
+The frontend uses Vitest and React Testing Library.
+
+Run the tests from the client directory:
+
+```bash
+npx vitest run
+```
+
+Frontend test coverage includes:
+
+| Component | Tests |
+|---|---:|
+| Navbar | 2 |
+| Events Page | 4 |
+| Registration Page | 4 |
+| Admin Dashboard | 3 |
+| **Total** | **13** |
+
+All 13 frontend tests passed successfully.
+
+### Backend Testing
+
+The backend uses Jest and Supertest for automated API testing.
+
+Run the tests from the server directory:
 
 ```bash
 npm test
 ```
 
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Check API status |
-| GET | `/api/events` | Get all events |
-| POST | `/api/events` | Create an event |
-| POST | `/api/bookings` | Register for an event |
-| POST | `/api/bookings/:id/cancel` | Cancel a booking |
-| GET | `/api/events/:id/bookings` | View event registrants |
-
-## Testing
-
-Automated API tests are written using Jest and Supertest.
-
-Current tests cover:
+The current backend automated tests cover:
 - API health check.
 - Event creation validation.
 
-## Developer
+API functionality can also be tested using Thunder Client in Visual Studio Code.
+
+Additional backend test scenarios can be added to improve automated coverage.
+
+
+
+## 8. Responsive Design
+
+The frontend was tested using Chrome Developer Tools with the iPhone 16 device emulator.
+
+The following pages were tested:
+
+- Events Page.
+- Registration Page.
+- Admin Dashboard.
+
+Testing checks included:
+- Mobile layout fitting.
+- Text and content visibility.
+- Button and form alignment.
+- Horizontal scrolling.
+- Responsive dashboard layout.
+
+All three pages passed the mobile responsiveness checks.
+
+Supporting screenshots and testing evidence are available in the `screenshots/` folder.
+
+The detailed testing report is documented in `MOBILE_TESTING.md`.
+
+
+## 9. Error Handling
+
+The application includes:
+- Loading indicators while fetching data.
+- Error messages when API requests fail.
+- Form validation for user input.
+- Booking success and waitlist feedback.
+
+## 10. Future Improvements
+
+- Add authentication and role-based access.
+- Expand automated frontend and backend tests.
+- Add downloadable tickets.
+- Improve reporting and analytics.
+- Add more detailed booking notifications.
+
+## 11. Developer
 
 Developed as part of the Cynaris Solutions internship project.
+
+**Project:** EventSpark – Event Ticketing Platform
+
+**GitHub Repository:**  
+https://github.com/ayesha916/eventspark-platform
+</
