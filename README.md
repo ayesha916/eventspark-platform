@@ -171,7 +171,34 @@ Possible booking statuses include:
 - Confirmed
 - Waitlisted
 
+
 ## 7. Testing
+
+EventSpark includes automated frontend and backend testing.
+
+### Frontend Testing
+
+The frontend uses Vitest and React Testing Library.
+
+Run the tests from the client directory:
+
+```bash
+npx vitest run
+```
+
+Frontend test coverage includes:
+
+| Component | Tests |
+|---|---:|
+| Navbar | 2 |
+| Events Page | 4 |
+| Registration Page | 4 |
+| Admin Dashboard | 3 |
+| **Total** | **13** |
+
+All 13 frontend tests passed successfully.
+
+### Backend Testing
 
 The backend uses Jest and Supertest for automated API testing.
 
@@ -181,30 +208,39 @@ Run the tests from the server directory:
 npm test
 ```
 
+The current backend automated tests cover:
+- API health check.
+- Event creation validation.
+
 API functionality can also be tested using Thunder Client in Visual Studio Code.
 
-Important test scenarios include:
-- API health check.
-- Event creation and validation.
-- Attendee registration.
-- Booking status handling.
-- Seat availability management.
-- Booking cancellation and waitlist promotion.
+Additional backend test scenarios can be added to improve automated coverage.
 
-Note: The automated test suite currently includes API health-check and event-creation validation tests. Additional scenarios should be added before claiming full automated coverage.
+
 
 ## 8. Responsive Design
 
-The frontend was checked using Chrome Developer Tools device emulation.
+The frontend was tested using Chrome Developer Tools with the iPhone 16 device emulator.
 
-The following pages were checked:
-- Events page.
-- Registration page.
+The following pages were tested:
+
+- Events Page.
+- Registration Page.
 - Admin Dashboard.
 
-Mobile responsiveness was checked for layout fitting, text visibility, buttons, and horizontal scrolling.
+Testing checks included:
+- Mobile layout fitting.
+- Text and content visibility.
+- Button and form alignment.
+- Horizontal scrolling.
+- Responsive dashboard layout.
 
-Screenshots of mobile testing can be added to the project documentation as supporting evidence.
+All three pages passed the mobile responsiveness checks.
+
+Supporting screenshots and testing evidence are available in the `screenshots/` folder.
+
+The detailed testing report is documented in `MOBILE_TESTING.md`.
+
 
 ## 9. Error Handling
 
