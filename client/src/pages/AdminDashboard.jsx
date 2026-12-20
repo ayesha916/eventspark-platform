@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function AdminDashboard() {
   const [events, setEvents] = useState([]);
   const [registrants, setRegistrants] = useState([]);
@@ -21,7 +23,7 @@ function AdminDashboard() {
     try {
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/events");
+      const response = await fetch(`${API_URL}/api/events`);
 
       if (!response.ok) {
         throw new Error("Unable to load events.");
@@ -33,7 +35,7 @@ function AdminDashboard() {
       const bookingResponses = await Promise.all(
         eventData.map(async (event) => {
           const res = await fetch(
-            `http://localhost:5000/api/events/${event.id}/bookings`
+            `${API_URL}/api/events/${event.id}/bookings`
           );
 
           if (!res.ok) {
@@ -84,7 +86,7 @@ function AdminDashboard() {
       setSaving(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/events", {
+      const response = await fetch(`${API_URL}/api/events`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

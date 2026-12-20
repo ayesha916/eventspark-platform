@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Register() {
   const [events, setEvents] = useState([]);
   const [name, setName] = useState("");
@@ -13,7 +15,7 @@ function Register() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/events")
+    fetch(`${API_URL}/api/events`)
       .then((response) => {
         if (!response.ok) throw new Error("Failed to load events");
         return response.json();
@@ -38,7 +40,7 @@ function Register() {
     setSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/bookings", {
+      const response = await fetch(`${API_URL}/api/bookings`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,7 +63,6 @@ function Register() {
       setName("");
       setEmail("");
       setTicketCount("1");
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -134,12 +135,16 @@ function Register() {
 
             {result && (
               <div className="success-message">
-                <h3>{result.bookingStatus === "confirmed"
-                  ? "Booking Confirmed!"
-                  : "Added to Waitlist!"}</h3>
+                <h3>
+                  {result.bookingStatus === "confirmed"
+                    ? "Booking Confirmed!"
+                    : "Added to Waitlist!"}
+                </h3>
                 <p>{result.message}</p>
                 {result.ticketCode && (
-                  <p>Your Ticket Code: <strong>{result.ticketCode}</strong></p>
+                  <p>
+                    Your Ticket Code: <strong>{result.ticketCode}</strong>
+                  </p>
                 )}
                 <p>Booking ID: {result.bookingId}</p>
               </div>
