@@ -1,6 +1,4 @@
 const mysql = require("mysql2/promise");
-const fs = require("fs");
-const path = require("path");
 require("dotenv").config();
 
 const pool = mysql.createPool({
@@ -10,13 +8,11 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT || 4000),
   ssl: {
-    ca: fs.readFileSync(path.join(__dirname, "isrgrootx1.pem")),
-    rejectUnauthorized: true
+    minVersion: "TLSv1.2"
   },
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0,
-  allowPublicKeyRetrieval: true
+  queueLimit: 0
 });
 
 module.exports = pool;
