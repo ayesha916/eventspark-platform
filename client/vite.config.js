@@ -7,6 +7,10 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    allowedHosts: [globalThis.process?.env.RAILWAY_PUBLIC_DOMAIN].filter(Boolean),
+    proxy: { '/api': 'http://localhost:5000' },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

@@ -101,7 +101,7 @@ Create a MySQL database named:
 CREATE DATABASE eventspark;
 ```
 
-Configure the required database tables according to the project database schema.
+The server creates any missing tables from `server/schema.sql` when it starts.
 
 ### Step 3: Setup the Backend
 
@@ -118,6 +118,7 @@ DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_NAME=eventspark
 DB_PORT=3306
+DB_SSL=false
 PORT=5000
 ```
 
@@ -143,11 +144,15 @@ npm run dev
 
 Frontend URL: `http://localhost:5173`
 
+### Deploying
+
+The root `package.json` builds the frontend and starts the server, which serves both on one port. Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` and `DB_NAME` on the service. Set `DB_SSL=false` for a private-network MySQL.
+
 ## 6. API Documentation
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Check API status |
+| GET | `/api/health` | Check API status |
 | GET | `/api/events` | Retrieve all events |
 | POST | `/api/events` | Create a new event |
 | POST | `/api/bookings` | Register an attendee |

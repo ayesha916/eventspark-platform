@@ -9,7 +9,9 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT || 4000),
-  ssl: {
+  // TLS is on for hosted databases such as TiDB Cloud. Set DB_SSL=false for
+  // a local or private-network MySQL.
+  ssl: process.env.DB_SSL === "false" ? undefined : {
     ca: fs.readFileSync(path.join(__dirname, "isrgrootx1.pem")),
     rejectUnauthorized: true
   },

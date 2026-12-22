@@ -1,4 +1,6 @@
 
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -10,8 +12,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Test API
-app.get("/", (req, res) => {
+// Health check
+app.get("/api/health", (req, res) => {
   res.json({
     message: "Event Ticketing API is running!"
   });
@@ -308,12 +310,40 @@ app.get("/api/events/:id/bookings", async (req, res) => {
     });
   }
 });
+// Serve the built frontend, so one service hosts both the site and the API
+const clientDist = path.join(__dirname, "..", "client", "dist");
+
+app.use(express.static(clientDist));
+app.get(/^(?!\/api(\/|$)).*/, (req, res, next) => {
+  res.sendFile(path.join(clientDist, "index.html"), (error) => {
+    if (error) next();
+  });
+});
+
+// Create any missing tables. Existing tables are left untouched.
+async function createTables() {
+  const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+
+  for (const statement of schema.split(";")) {
+    if (statement.trim()) await db.query(statement);
+  }
+}
+
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-  });
+  createTables()
+    .catch((error) => {
+      console.error(
+        "Database is not reachable. Check DB_HOST, DB_USER, DB_PASSWORD, DB_NAME and DB_PORT.",
+        error.message
+      );
+    })
+    .finally(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+      });
+    });
 }
 
 module.exports = app;

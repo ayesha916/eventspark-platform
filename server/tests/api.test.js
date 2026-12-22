@@ -4,8 +4,8 @@ const app = require("../index");
 describe("EventSpark API Tests", () => {
 
   // Test 1: Check whether the server API is running
-  test("GET / should return API running message", async () => {
-    const response = await request(app).get("/");
+  test("GET /api/health should return API running message", async () => {
+    const response = await request(app).get("/api/health");
 
     expect(response.statusCode).toBe(200);
     expect(response.body.message).toBe(

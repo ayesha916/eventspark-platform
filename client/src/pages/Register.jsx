@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 function Register() {
   const [events, setEvents] = useState([]);
@@ -23,7 +23,9 @@ function Register() {
       .then((data) => {
         setEvents(data);
         if (data.length > 0) {
-          setEventId(String(data[0].id));
+          const requested = new URLSearchParams(window.location.search).get("event");
+          const match = data.find((event) => String(event.id) === requested);
+          setEventId(String((match || data[0]).id));
         }
         setLoading(false);
       })

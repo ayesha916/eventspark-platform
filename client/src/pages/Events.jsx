@@ -7,7 +7,7 @@ function Events() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/api/events`)
+    fetch(`${import.meta.env.VITE_API_URL || ""}/api/events`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to fetch events.");
@@ -85,7 +85,7 @@ function Events() {
                   <p>📅 {formattedDate}</p>
                   <p>📍 {event.location}</p>
                   <p>🎟️ {seats} seats available</p>
-                  <a href="/register" className="event-button">
+                  <a href={`/register?event=${event.id}`} className="event-button">
                     {status === "Available" ? "Register Now" : "Join Waitlist"}
                   </a>
                 </div>
